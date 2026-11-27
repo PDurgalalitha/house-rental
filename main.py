@@ -1,44 +1,3 @@
-'''
-login , register - > owner, tenant, 
-owner-
-    type
-    username (unique)
-    name
-    mobile
-    email
-    houses=[
-        address
-        rent amount
-        advance
-        notice period
-        status(rented / Available)
-        rented tenant username
-        ]
-    wallet amount
-    
-tenant
-    type
-    username
-    name
-    mobile
-    email
-    rented house
-    wallet
-
-
-owner 
-    -> add house -> adress, rent amount, advance, contact(mail, mobile), notice period
-    -> view his houses
-    -> view tenant details of the rented house
-    -> wallet (tenant pays amount to owner will be stored in wallet)
-    -> refund amount(advance) will be deducted from owner wallet when tenant vacats the house
-tenant 
-    -> view houses(table format, show only unrented houses)
-    -> select house, contact owner(if mobile given show it. if email given mail him)
-    -> wallet (pay money to owner to confirm the rent) -> Add money, pay rent
-
-'''
-
 from validations import isValidMobile, isValidUserName, isValidFullName, isValidEmail, isValidPassword, isValidDoorNo, isNotEmpty,isValidState, isValidPinCode, isGreaterthanZero
 
 class Users():
@@ -123,16 +82,7 @@ class Houses(Users):
     def viewUsers(self):
         print(self.userObj.userDetails)
 
-    '''
-    address
-    rent amount
-    advance
-    maintaince charges(optional)
-    notice period
-    status(rented / not)
-    rented tenant username
-    
-    '''
+  
     def AddHouse(self):
         doorNo=input("Enter Door no: ")
         
@@ -326,7 +276,6 @@ class Houses(Users):
 
 
 
-#FeedBack , house reviews, mail communication
 class Wallet(Users):
     def __init__(self, userObj):
             self.userObj = userObj
